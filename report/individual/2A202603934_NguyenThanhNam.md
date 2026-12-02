@@ -4,7 +4,7 @@
 
 - Họ và tên: Nguyễn Thành Nam
 - MSSV: 2A202603934
-- Link repo và commit code đã chạy: https://github.com/Ishodayo/K5-L3B-Track3-Day18-NguyenThanhNam-2A202603934-MemorySystems4Agent — commit code: `COMMIT_HASH`
+- Link repo và commit code đã chạy: https://github.com/Ishodayo/K5-L3B-Track3-Day18-NguyenThanhNam-2A202603934-MemorySystems4Agent — commit code: `ec0328d`
 - Môi trường: Windows, Python 3.15.2, PowerShell, chạy hoàn toàn offline (không API key).
 - Cài đặt và chạy (từ root repo):
 
