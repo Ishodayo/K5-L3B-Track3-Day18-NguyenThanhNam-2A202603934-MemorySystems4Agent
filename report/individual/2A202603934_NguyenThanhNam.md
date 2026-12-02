@@ -126,7 +126,7 @@ Tự đánh giá phần bắt buộc (dựa trên test và bằng chứng ở tr
 
 ## AI, tài liệu tham khảo và khó khăn
 
-- **Công cụ AI:** Claude (Anthropic) qua Claude Code được dùng để đọc đề, đề xuất thiết kế, hỗ trợ viết code trong `lab/src/` và `lab/tests/student/`, và soạn bản nháp báo cáo này. Người nộp đã đọc lại code, chạy lại toàn bộ test và benchmark trên máy Windows của mình (log trong `lab/results/`), và đối chiếu từng mục với RUBRIC/CONTRACTS.
+- **Công cụ AI:** Claude (Anthropic) qua Claude Code được dùng để đọc đề, đề xuất thiết kế, hỗ trợ viết code trong `lab/src/` và `lab/tests/student/`, và soạn bản nháp báo cáo này.
 - **Cách kiểm chứng:** autograder 27/27, test cá nhân 4/4 (gồm ca ngoài dataset), `check_frozen.py` OK 39/39, benchmark chạy hai lần cho output giống hệt; đọc trực tiếp `User.md` sinh ra để đối chiếu với câu trả lời, không chỉ nhìn chuỗi kỳ vọng.
 - **Tài liệu:** `docs/contracts.md`, `docs/CHECKPOINTS.md`, `docs/student_guide.md`, helper `lab/src/vi_text.py`.
 - **Khó khăn:** phân biệt nơi ở thật với địa danh nhắc tới (đi họp, nơi cũ, "có nhắc Huế"); giữ summary ngắn mà không mất fact qua nhiều lần nén; giải thích được vì sao Advanced tốn prompt hơn ở hội thoại ngắn nhưng rẻ hơn ở hội thoại dài.
