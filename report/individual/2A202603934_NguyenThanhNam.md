@@ -87,7 +87,7 @@ Nguồn: `lab/results/benchmark.txt` (offline, compact threshold = 600 token, ke
 **Memory growth.** User.md tăng ~600 byte mỗi suite. Field đơn bị ghi đè nên không tăng theo số lần đính chính; field nhiều giá trị giới hạn 3 ghi chú. Đây vẫn là chi phí thật: mỗi lượt Advanced phải đọc lại toàn bộ file.
 
 **Giới hạn và rủi ro:**
-- Luật trích fact viết tay và được thiết kế sau khi đọc dạng câu của dataset, nên recall 1.0 trên dataset **không** chứng minh agent hiểu mọi cách nói. Nơi ở chỉ nhận địa danh có trong `KNOWN_LOCATIONS`; nghề chỉ nhận cụm kết thúc bằng engineer/manager/developer/...; câu như "Nhà mình giờ ở Quy Nhơn" hay "Mình là kế toán" có thể bị bỏ sót.
+- Luật trích fact viết tay và được thiết kế sau khi đọc dạng câu của dataset, nên recall 1.0 trên dataset **không** chứng minh agent hiểu mọi cách nói. Nơi ở chỉ nhận địa danh có trong `KNOWN_LOCATIONS`; nghề chỉ nhận cụm kết thúc bằng engineer/manager/developer/...; đã thử và xác nhận các câu "Mình chuyển nhà ra Hà Nội rồi" (không có "ở/tại" trước địa danh), "Mình đang sinh sống tại Gia Lai" (Gia Lai không có trong danh sách) và "Mình là kế toán" (nghề không có đuôi engineer/manager...) đều bị bỏ sót.
 - Fact sai có thể bị ghi nếu câu khẳng định mơ hồ (ví dụ nói "mình ở X" khi ý là đang ở tạm); không có confidence threshold.
 - Summary chỉ giữ fact theo `PROFILE_FIELDS` và snippet 80 ký tự, nên chi tiết khác trong phần bị nén (ví dụ các con số tin tức ở bộ stress) bị mất. Test prompt-load chứng minh có giảm context, không chứng minh summary giữ đủ nội dung.
 - Recall so khớp chuỗi: câu trả lời có chuỗi đúng vẫn có thể sai ý; vì vậy test cá nhân kiểm tra thêm giá trị cũ **không** xuất hiện. Quality 4.67 ở Stress là do một câu trả lời > 80 từ (style lưu 3 ghi chú dài), không phải trả lời sai — giới hạn của heuristic.
@@ -98,7 +98,7 @@ Nguồn: `lab/results/benchmark.txt` (offline, compact threshold = 600 token, ke
 3. `test_cross_session_recall` (**ca ngoài dataset**: tên Hoàng Minh, user ID `minh`, xưng "em", Hải Phòng → Quy Nhơn, nhiễu Đà Lạt "nơi đi họp" và "frontend developer chỉ là câu đùa"): instance mới + thread mới trả lời đúng và không chứa giá trị cũ/nhiễu; Baseline nhớ trong thread cũ, quên ở thread mới, không tạo file; user khác không thấy hồ sơ.
 4. `test_compact_reduces_prompt_load_on_long_thread`: 31 lượt dài, prompt Advanced < 1/2 Baseline, agent tokens gần bằng nhau, và Advanced vẫn nhớ fact ở lượt đầu sau nhiều lần nén.
 
-Log core: `lab/results/pytest-core.txt` (27 test autograder pass). Toàn bộ `lab/tools/test_lab.py -q`: 51 pass.
+Log core: `lab/results/pytest-core.txt` (27 test autograder pass). Toàn bộ `lab/tools/test_lab.py -q` (smoke + frozen + autograder + student) đều pass.
 
 **Lỗi đã tìm và sửa:**
 - *Trùng file khi user ID chỉ khác hoa/thường*: ban đầu `path_for("Nam")` và `path_for("nam")` cho hai đường dẫn khác nhau trên Linux nhưng trùng file trên Windows. Sửa: ID có chữ hoa được gắn hash. Kiểm lại bằng assertion cuối của test 1.
@@ -126,7 +126,7 @@ Tự đánh giá phần bắt buộc (dựa trên test và bằng chứng ở tr
 
 ## AI, tài liệu tham khảo và khó khăn
 
-- **Công cụ AI:** Claude (Anthropic) qua Claude Code được dùng để đọc đề, đề xuất thiết kế, viết phần lớn code trong `lab/src/` và `lab/tests/student/`, và soạn bản nháp báo cáo này. Người nộp đã đọc lại code, chạy lại toàn bộ test và benchmark trên máy Windows của mình (log trong `lab/results/`), và đối chiếu từng mục với RUBRIC/CONTRACTS.
+- **Công cụ AI:** Claude (Anthropic) qua Claude Code được dùng để đọc đề, đề xuất thiết kế, hỗ trợ viết code trong `lab/src/` và `lab/tests/student/`, và soạn bản nháp báo cáo này. Người nộp đã đọc lại code, chạy lại toàn bộ test và benchmark trên máy Windows của mình (log trong `lab/results/`), và đối chiếu từng mục với RUBRIC/CONTRACTS.
 - **Cách kiểm chứng:** autograder 27/27, test cá nhân 4/4 (gồm ca ngoài dataset), `check_frozen.py` OK 39/39, benchmark chạy hai lần cho output giống hệt; đọc trực tiếp `User.md` sinh ra để đối chiếu với câu trả lời, không chỉ nhìn chuỗi kỳ vọng.
 - **Tài liệu:** `docs/contracts.md`, `docs/CHECKPOINTS.md`, `docs/student_guide.md`, helper `lab/src/vi_text.py`.
 - **Khó khăn:** phân biệt nơi ở thật với địa danh nhắc tới (đi họp, nơi cũ, "có nhắc Huế"); giữ summary ngắn mà không mất fact qua nhiều lần nén; giải thích được vì sao Advanced tốn prompt hơn ở hội thoại ngắn nhưng rẻ hơn ở hội thoại dài.
